@@ -339,8 +339,9 @@ public class S7BlockReadOptimizer extends S7Optimizer {
 
             // Otherwise it's a tag-chunk and we need to decode the payload.
             // So we decode all the tags that are chunked-together in this.
-            ReadBufferByteBased readBuffer = new ReadBufferByteBased(plcValue.getRaw());
             S7TagChunk s7TagChunk = (S7TagChunk) tag;
+            byte[] rawValue = plcValue == null ? new byte[s7TagChunk.totalPartSize] : plcValue.getRaw();
+            ReadBufferByteBased readBuffer = new ReadBufferByteBased(rawValue);
             int chunkByteOffset = s7TagChunk.getByteOffset();
             for (PlcTag plcTag : s7TagChunk.getChunkTags().keySet()) {
                 S7Tag s7Tag = (S7Tag) plcTag;
