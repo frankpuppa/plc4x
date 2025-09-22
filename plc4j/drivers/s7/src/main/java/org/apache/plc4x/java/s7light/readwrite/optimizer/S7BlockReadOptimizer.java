@@ -384,11 +384,19 @@ public class S7BlockReadOptimizer extends S7Optimizer {
                 S7Tag s7Tag1 = (S7Tag) tag1;
                 S7Tag s7Tag2 = (S7Tag) tag2;
                 if (s7Tag1.getByteOffset() == s7Tag2.getByteOffset()) {
-                    if (s7Tag1.getBitOffset() == s7Tag2.getBitOffset()) {
-                        return s7Tag1.getNumberOfElements() - s7Tag2.getNumberOfElements();
+                    if(s7Tag1.getDataType() == s7Tag2.getDataType()){
+                        if (s7Tag1.getBitOffset() == s7Tag2.getBitOffset()) {
+                            return s7Tag1.getNumberOfElements() - s7Tag2.getNumberOfElements();
+                        }
+                        return s7Tag1.getBitOffset() - s7Tag2.getBitOffset();
+                    }else{
+                        if(s7Tag1.getDataType().getValue() > s7Tag2.getDataType().getValue() ){
+                            return -1;
+                        }else{
+                            return 1;
+                        }
                     }
-                    return s7Tag1.getBitOffset() - s7Tag2.getBitOffset();
-                }
+               }
                 return s7Tag1.getByteOffset() - s7Tag2.getByteOffset();
             }
             return 0;
